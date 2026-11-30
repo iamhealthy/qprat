@@ -1,11 +1,22 @@
 Package: qprat
-Title: What the Package Does (One Line, Title Case)
+Title: Aligning histograms of cellular or pixel features for threshold propagation
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person("Kang", "Wu", , "wu__kang@126.com", role = c("aut", "cre"))
+Description: Whole slide imaging is inherent with technical inter-image intensity variation, which hinders consistent thresholding across images, and thus cellular and pixel classification. This package accounts the technical inter-image intensity variation.
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 8.0.0
+Imports: 
+    dplyr,
+    ggplot2,
+    rlang,
+    tidyplots
+Suggests: 
+    patchwork,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Depends: 
+    R (>= 3.5)
+LazyData: true
