@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The goal of `qprat` is to account for technical inter-image intensity
@@ -14,7 +15,8 @@ pixel classifications.
 
 ## Installation
 
-You can install the development version of qprat like so:
+You can install the development version of qprat from
+[GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
