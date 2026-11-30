@@ -5,7 +5,6 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The goal of `qprat` is to account for technical inter-image intensity
@@ -145,13 +144,12 @@ p_zoom_in_align
 <img src="man/figures/README-unnamed-chunk-4-2.png" alt="" width="100%" />
 
 ``` r
-
 if (rlang::is_installed("patchwork")) {
   patchwork::wrap_plots(p_zoom_in, p_zoom_in_align, ncol = 2)
 } 
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-3.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
 
 ``` r
 
@@ -164,16 +162,15 @@ p_full_align <- cell_detections_align |>
 p_full_align
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-4.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-2.png" alt="" width="100%" />
 
 ``` r
-
 if (rlang::is_installed("patchwork")) {
   patchwork::wrap_plots(p_full, p_full_align, ncol = 1)
 }
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-5.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
 
 Then raw image-specific thresholds can be propagated using the function
 `hist_threshold_propagate_df()`.

@@ -9,6 +9,9 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.path = "man/figures/README-",
+  dpi = 300,
+  fig.width = 5,
+  fig.height = 2.5,
   out.width = "100%"
 )
 ```
@@ -16,7 +19,6 @@ knitr::opts_chunk$set(
 # qprat
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The goal of `qprat` is to account for technical inter-image intensity variations in multiplexed tissue imaging (MTI) and calculate raw image-specific thresholds that can be used by QuPath for cellular and pixel classifications.
@@ -111,7 +113,21 @@ p_zoom_in_align <- cell_detections_align |>
   adjust_x_axis(limits = c(first_peak_left, first_peak_right)) |> 
   add_title(title = "aligned left peaks")
 p_zoom_in_align
+```
 
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  dpi = 300,
+  fig.width = 6.5,
+  fig.height = 2.5,
+  out.width = "100%"
+)
+```
+
+```{r}
 if (rlang::is_installed("patchwork")) {
   patchwork::wrap_plots(p_zoom_in, p_zoom_in_align, ncol = 2)
 } 
@@ -123,7 +139,21 @@ p_full_align <- cell_detections_align |>
   adjust_size(width = NA) |> 
   add_title(title = "aligned left peaks")
 p_full_align
+```
 
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  dpi = 300,
+  fig.width = 5,
+  fig.height = 5.2,
+  out.width = "100%"
+)
+```
+
+```{r}
 if (rlang::is_installed("patchwork")) {
   patchwork::wrap_plots(p_full, p_full_align, ncol = 1)
 }
