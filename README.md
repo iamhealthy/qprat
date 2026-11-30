@@ -75,7 +75,7 @@ p_full <- cell_detections |>
 p_full
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-3-1.png" alt="" style="display: block; margin: auto;" />
 
 The plot `p_full` indicates the presence of technical inter-image
 intensity variations.
@@ -99,7 +99,7 @@ p_zoom_in <- cell_detections |>
 p_zoom_in
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
 
@@ -141,7 +141,7 @@ p_zoom_in_align <- cell_detections_align |>
 p_zoom_in_align
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-2.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-4-2.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
 if (rlang::is_installed("patchwork")) {
@@ -149,7 +149,7 @@ if (rlang::is_installed("patchwork")) {
 } 
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
 
@@ -162,7 +162,7 @@ p_full_align <- cell_detections_align |>
 p_full_align
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-2.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-2.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
 if (rlang::is_installed("patchwork")) {
@@ -170,7 +170,7 @@ if (rlang::is_installed("patchwork")) {
 }
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" style="display: block; margin: auto;" />
 
 Then raw image-specific thresholds can be propagated using the function
 `hist_threshold_propagate_df()`.
