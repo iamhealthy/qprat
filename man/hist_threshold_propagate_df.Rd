@@ -61,7 +61,7 @@ cell_detections_align <- cell_detections |>
 # column_name_align: aligned/adjusted column_name with the same mean_bin_center of ref_image
 
 # Threshold propagation (image-specifc)
-ref_image_threshold <- 14 # e.g., determined by experts
+ref_image_threshold <- 14 # of img1, e.g., determined by experts
 
 thresholds <- cell_detections_align |>
   hist_threshold_propagate_df(

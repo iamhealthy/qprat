@@ -38,12 +38,13 @@ A df corresponding to the aligned histograms
 \examples{
 library(tidyplots)
 
-bin_width <- 0.2 # tailored
-column_name <- "Cell: PD1: Median" # your column of interest
 
 # View cell_detections
 # Note that Image column is fct (factor)
 cell_detections |> dplyr::slice(c(1:3, 6001:6003))
+
+bin_width <- 0.2 # tailored
+column_name <- "Cell: PD1: Median" # your column of interest
 
 # Plot histograms with full range
 p_full <- cell_detections |> 
@@ -58,7 +59,7 @@ p_full
 first_peak_left <- 0 # tailored
 first_peak_right <- 13 # tailored
 
-# left peaks misaligned
+# Left peaks misaligned
 p_zoom_in <- cell_detections |> 
   tidyplot(x = !!rlang::sym(column_name), color = Image) |> 
   add_histogram(binwidth = bin_width, position = "identity", alpha = 0.2) |> 

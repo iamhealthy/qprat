@@ -5,3 +5,6 @@
 ^data-raw$
 ^R\examples.R$
 ^\.github$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
