@@ -19,6 +19,8 @@ knitr::opts_chunk$set(
 # qprat <a href="https://iamhealthy.github.io/qprat/"><img src="man/figures/logo.svg" align="right" height="139" alt="tidyplots website" /></a>
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/iamhealthy/qprat/actions/workflows/R-CMD-check.yaml)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
 The goal of `qprat` is to account for technical inter-image intensity variations in multiplexed tissue imaging (MTI) and calculate raw image-specific thresholds that can be used by QuPath for cellular and pixel classifications.
