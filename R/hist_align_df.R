@@ -1,10 +1,12 @@
 #' A df corresponding to the aligned histograms
 #'
-#' @param df Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images
-#' @param column_name Column (name) used for histogram.
-#' @param first_peak_left Left boundary of the first/left peak.
-#' @param first_peak_right Right boundary of the first/left peak.
-#' @param bin_width Bin width of histogram.
+#' @param df Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images.
+#' @param column_name Column (name) used for histogram, e.g., 
+#'   `column_name = !!rlang::sym("Cell: PD1: Median")` or 
+#'   `` `Cell: PD1: Median` ``.
+#' @param first_peak_left Left boundary of the first/left peak. It must be a single non-missing numeric value not less than 0.
+#' @param first_peak_right Right boundary of the first/left peak. It must be a single non-missing numeric value greater than 0, and larger than `first_peak_left`.
+#' @param bin_width Bin width of histogram. It must be a single non-missing numeric value greater than 0
 #' @param bin_proportion The proportion (0 - 1) of bins (ceiling(first_peak_right - first_peak_left) / bin_width * bin_proportion), 0.33 in default.
 #' @param ref_image The image used to set a threshold for a channel/stain/marker.
 #'
@@ -12,7 +14,6 @@
 #' 
 #' @examples
 #' library(tidyplots)
-#' 
 #' 
 #' # View cell_detections
 #' # Note that Image column is fct (factor)
@@ -97,6 +98,46 @@ hist_align_df <- function(
   df, column_name, first_peak_left, first_peak_right,
   bin_width, bin_proportion = 0.33, ref_image
 ) {
+  if (!is.factor(df$Image)) {
+    df <- df |> 
+      dplyr::mutate(
+        Image = factor(Image)
+      )
+    message("The column 'Image' is changed to factor.")
+  }
+
+  if (!(rlang::as_name(rlang::enquo(column_name)) %in% names(df))) {
+    stop("`column_name` must be a column name of `df`!")
+  }
+
+  if (
+    !is.numeric(first_peak_left) || 
+    length(first_peak_left) != 1 ||
+    first_peak_left < 0 ||
+    is.na(first_peak_left)) {
+    stop("`first_peak_left` must be a single non-missing numeric value not less than 0.")
+  }
+
+  if (
+    !is.numeric(first_peak_right) || 
+    length(first_peak_right) != 1 ||
+    first_peak_right <= 0 ||
+    is.na(first_peak_right)) {
+    stop("`first_peak_right` must be a single non-missing numeric greater than 0.")
+  }
+
+  if (first_peak_left >= first_peak_right) {
+    stop("`first_peak_left` should be less than `first_peak_right`")
+  }
+
+  if (
+    !is.numeric(bin_width) ||
+    length(bin_width) != 1 ||
+    bin_width <= 0 ||
+    is.na(bin_width)) {
+    stop("`bin_width` must be a single non-missing numeric value greater than 0.")
+  }
+
   num_of_bins_selected <- ceiling(
     (first_peak_right - first_peak_left) / bin_width * bin_proportion
   )

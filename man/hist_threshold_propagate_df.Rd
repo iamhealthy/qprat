@@ -7,11 +7,13 @@
 hist_threshold_propagate_df(df, column_name, ref_image_threshold)
 }
 \arguments{
-\item{df}{Data frame/tibble returned by hist_align_df() function.}
+\item{df}{Data frame/tibble returned by \code{hist_align_df()} function.}
 
-\item{column_name}{Column (name) used for histogram.}
+\item{column_name}{Column (name) used for histogram, e.g.,
+\code{column_name = !!rlang::sym("Cell: PD1: Median")} or
+\code{`Cell: PD1: Median`}.}
 
-\item{ref_image_threshold}{(Expert-)determined threshold.}
+\item{ref_image_threshold}{(Expert-)determined threshold. It must be a single non-missing numeric value greater than 0.}
 }
 \value{
 Generate a df containing raw image-specific thresholds, which could be used by QuPath for classification.

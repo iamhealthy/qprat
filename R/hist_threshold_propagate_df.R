@@ -1,8 +1,10 @@
 #' A df containing raw image-specific thresholds
 #'
-#' @param df Data frame/tibble returned by hist_align_df() function.
-#' @param column_name Column (name) used for histogram.
-#' @param ref_image_threshold (Expert-)determined threshold.
+#' @param df Data frame/tibble returned by `hist_align_df()` function.
+#' @param column_name Column (name) used for histogram, e.g., 
+#'   `column_name = !!rlang::sym("Cell: PD1: Median")` or 
+#'   `` `Cell: PD1: Median` ``.
+#' @param ref_image_threshold (Expert-)determined threshold. It must be a single non-missing numeric value greater than 0.
 #'
 #' @returns Generate a df containing raw image-specific thresholds, which could be used by QuPath for classification.
 #' 
@@ -64,6 +66,18 @@
 #' 
 #' @export
 hist_threshold_propagate_df <- function(df, column_name, ref_image_threshold) {
+  if (!(rlang::as_name(rlang::enquo(column_name)) %in% names(df))) {
+    stop("`column_name` must be a column name of `df`!")
+  }
+
+  if (
+    !is.numeric(ref_image_threshold) || 
+    length(ref_image_threshold) != 1 ||
+    ref_image_threshold <= 0 ||
+    is.na(ref_image_threshold)) {
+    stop("`ref_image_threshold` must be a single non-missing numeric value greater than 0.")
+  }
+  
   column_name_align <- paste0(
     rlang::as_name(rlang::enquo(column_name)),
     "_align"

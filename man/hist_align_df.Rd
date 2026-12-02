@@ -15,15 +15,17 @@ hist_align_df(
 )
 }
 \arguments{
-\item{df}{Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images}
+\item{df}{Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images.}
 
-\item{column_name}{Column (name) used for histogram.}
+\item{column_name}{Column (name) used for histogram, e.g.,
+\code{column_name = !!rlang::sym("Cell: PD1: Median")} or
+\code{`Cell: PD1: Median`}.}
 
-\item{first_peak_left}{Left boundary of the first/left peak.}
+\item{first_peak_left}{Left boundary of the first/left peak. It must be a single non-missing numeric value not less than 0.}
 
-\item{first_peak_right}{Right boundary of the first/left peak.}
+\item{first_peak_right}{Right boundary of the first/left peak. It must be a single non-missing numeric value greater than 0, and larger than \code{first_peak_left}.}
 
-\item{bin_width}{Bin width of histogram.}
+\item{bin_width}{Bin width of histogram. It must be a single non-missing numeric value greater than 0}
 
 \item{bin_proportion}{The proportion (0 - 1) of bins (ceiling(first_peak_right - first_peak_left) / bin_width * bin_proportion), 0.33 in default.}
 
@@ -37,7 +39,6 @@ A df corresponding to the aligned histograms
 }
 \examples{
 library(tidyplots)
-
 
 # View cell_detections
 # Note that Image column is fct (factor)
