@@ -12,15 +12,20 @@ hist_threshold_propagate_df(df, column_name, ref_image_threshold)
 
 - df:
 
-  Data frame/tibble returned by hist_align_df() function.
+  Data frame/tibble returned by
+  [`hist_align_df()`](https://iamhealthy.github.io/qprat/reference/hist_align_df.md)
+  function.
 
 - column_name:
 
-  Column (name) used for histogram.
+  Column (name) used for histogram, e.g.,
+  `column_name = !!rlang::sym("Cell: PD1: Median")` or
+  `` `Cell: PD1: Median` ``.
 
 - ref_image_threshold:
 
-  (Expert-)determined threshold.
+  (Expert-)determined threshold. It must be a single non-missing numeric
+  value greater than 0.
 
 ## Value
 

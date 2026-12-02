@@ -45,15 +45,17 @@
 
 
 <dl><dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
-<dd><p>Data frame/tibble returned by hist_align_df() function.</p></dd>
+<dd><p>Data frame/tibble returned by <code><a href="hist_align_df.html">hist_align_df()</a></code> function.</p></dd>
 
 
 <dt id="arg-column-name">column_name<a class="anchor" aria-label="anchor" href="#arg-column-name"></a></dt>
-<dd><p>Column (name) used for histogram.</p></dd>
+<dd><p>Column (name) used for histogram, e.g.,
+<code>column_name = !!rlang::sym("Cell: PD1: Median")</code> or
+<code>`Cell: PD1: Median`</code>.</p></dd>
 
 
 <dt id="arg-ref-image-threshold">ref_image_threshold<a class="anchor" aria-label="anchor" href="#arg-ref-image-threshold"></a></dt>
-<dd><p>(Expert-)determined threshold.</p></dd>
+<dd><p>(Expert-)determined threshold. It must be a single non-missing numeric value greater than 0.</p></dd>
 
 </dl></div>
     <div class="section level2">

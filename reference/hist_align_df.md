@@ -21,23 +21,28 @@ hist_align_df(
 - df:
 
   Dataframe/tibble containing cellular measurements or pixel intensity
-  (exported by QuPath) of multiple images
+  (exported by QuPath) of multiple images.
 
 - column_name:
 
-  Column (name) used for histogram.
+  Column (name) used for histogram, e.g.,
+  `column_name = !!rlang::sym("Cell: PD1: Median")` or
+  `` `Cell: PD1: Median` ``.
 
 - first_peak_left:
 
-  Left boundary of the first/left peak.
+  Left boundary of the first/left peak. It must be a single non-missing
+  numeric value not less than 0.
 
 - first_peak_right:
 
-  Right boundary of the first/left peak.
+  Right boundary of the first/left peak. It must be a single non-missing
+  numeric value greater than 0, and larger than `first_peak_left`.
 
 - bin_width:
 
-  Bin width of histogram.
+  Bin width of histogram. It must be a single non-missing numeric value
+  greater than 0
 
 - bin_proportion:
 
@@ -59,7 +64,6 @@ hist_threshold_propagate() function.
 
 ``` r
 library(tidyplots)
-
 
 # View cell_detections
 # Note that Image column is fct (factor)
@@ -151,10 +155,5 @@ p_full_align <- cell_detections_align |>
   adjust_size(width = NA) |> 
   add_title(title = "aligned left peaks")
 p_full_align
-
-
-if (rlang::is_installed("patchwork")) {
-  patchwork::wrap_plots(p_full, p_full_align, ncol = 1)
-}
 
 ```

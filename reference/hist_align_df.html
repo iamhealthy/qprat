@@ -53,23 +53,25 @@
 
 
 <dl><dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
-<dd><p>Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images</p></dd>
+<dd><p>Dataframe/tibble containing cellular measurements or pixel intensity (exported by QuPath) of multiple images.</p></dd>
 
 
 <dt id="arg-column-name">column_name<a class="anchor" aria-label="anchor" href="#arg-column-name"></a></dt>
-<dd><p>Column (name) used for histogram.</p></dd>
+<dd><p>Column (name) used for histogram, e.g.,
+<code>column_name = !!rlang::sym("Cell: PD1: Median")</code> or
+<code>`Cell: PD1: Median`</code>.</p></dd>
 
 
 <dt id="arg-first-peak-left">first_peak_left<a class="anchor" aria-label="anchor" href="#arg-first-peak-left"></a></dt>
-<dd><p>Left boundary of the first/left peak.</p></dd>
+<dd><p>Left boundary of the first/left peak. It must be a single non-missing numeric value not less than 0.</p></dd>
 
 
 <dt id="arg-first-peak-right">first_peak_right<a class="anchor" aria-label="anchor" href="#arg-first-peak-right"></a></dt>
-<dd><p>Right boundary of the first/left peak.</p></dd>
+<dd><p>Right boundary of the first/left peak. It must be a single non-missing numeric value greater than 0, and larger than <code>first_peak_left</code>.</p></dd>
 
 
 <dt id="arg-bin-width">bin_width<a class="anchor" aria-label="anchor" href="#arg-bin-width"></a></dt>
-<dd><p>Bin width of histogram.</p></dd>
+<dd><p>Bin width of histogram. It must be a single non-missing numeric value greater than 0</p></dd>
 
 
 <dt id="arg-bin-proportion">bin_proportion<a class="anchor" aria-label="anchor" href="#arg-bin-proportion"></a></dt>
@@ -88,7 +90,6 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jbengler/tidyplots" class="external-link">tidyplots</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># View cell_detections</span></span></span>
 <span class="r-in"><span><span class="co"># Note that Image column is fct (factor)</span></span></span>
@@ -181,11 +182,6 @@
 <span class="r-in"><span>  <span class="fu"><a href="https://jbengler.github.io/tidyplots/reference/add_title.html" class="external-link">add_title</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"aligned left peaks"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">p_full_align</span></span></span>
 <span class="r-plt img"><img src="hist_align_df-5.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu">rlang</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/is_installed.html" class="external-link">is_installed</a></span><span class="op">(</span><span class="st">"patchwork"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">wrap_plots</a></span><span class="op">(</span><span class="va">p_full</span>, <span class="va">p_full_align</span>, ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-plt img"><img src="hist_align_df-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
