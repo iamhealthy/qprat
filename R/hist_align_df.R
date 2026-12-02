@@ -89,10 +89,6 @@
 #'   add_title(title = "aligned left peaks")
 #' p_full_align
 #' 
-#' if (rlang::is_installed("patchwork")) {
-#'   patchwork::wrap_plots(p_full, p_full_align, ncol = 1)
-#' }
-#' 
 #' @export
 hist_align_df <- function(
   df, column_name, first_peak_left, first_peak_right,
@@ -110,16 +106,14 @@ hist_align_df <- function(
     stop("`column_name` must be a column name of `df`!")
   }
 
-  if (
-    !is.numeric(first_peak_left) || 
+  if (!is.numeric(first_peak_left) || 
     length(first_peak_left) != 1 ||
     first_peak_left < 0 ||
     is.na(first_peak_left)) {
     stop("`first_peak_left` must be a single non-missing numeric value not less than 0.")
   }
 
-  if (
-    !is.numeric(first_peak_right) || 
+  if (!is.numeric(first_peak_right) || 
     length(first_peak_right) != 1 ||
     first_peak_right <= 0 ||
     is.na(first_peak_right)) {
@@ -130,12 +124,19 @@ hist_align_df <- function(
     stop("`first_peak_left` should be less than `first_peak_right`")
   }
 
-  if (
-    !is.numeric(bin_width) ||
+  if (!is.numeric(bin_width) ||
     length(bin_width) != 1 ||
     bin_width <= 0 ||
     is.na(bin_width)) {
     stop("`bin_width` must be a single non-missing numeric value greater than 0.")
+  }
+
+  if (!is.character(ref_image) ||
+    length(ref_image) != 1 ||
+    is.na(ref_image) ||
+    !nzchar(ref_image) ||
+    !(ref_image %in% levels(df$Image))) {
+    stop("`ref_image` must be a single non-missing character string exists in the `Image` column of df.")
   }
 
   num_of_bins_selected <- ceiling(

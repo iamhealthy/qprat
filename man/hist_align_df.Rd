@@ -114,8 +114,4 @@ p_full_align <- cell_detections_align |>
   add_title(title = "aligned left peaks")
 p_full_align
 
-if (rlang::is_installed("patchwork")) {
-  patchwork::wrap_plots(p_full, p_full_align, ncol = 1)
-}
-
 }

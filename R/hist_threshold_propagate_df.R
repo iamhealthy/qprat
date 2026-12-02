@@ -70,8 +70,7 @@ hist_threshold_propagate_df <- function(df, column_name, ref_image_threshold) {
     stop("`column_name` must be a column name of `df`!")
   }
 
-  if (
-    !is.numeric(ref_image_threshold) || 
+  if (!is.numeric(ref_image_threshold) || 
     length(ref_image_threshold) != 1 ||
     ref_image_threshold <= 0 ||
     is.na(ref_image_threshold)) {
